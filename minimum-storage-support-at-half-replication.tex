@@ -1,0 +1,499 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\setlength{\emergencystretch}{1.6em}
+\title[Minimum storage support]{The minimum storage support at half replication}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia (BRAG Research Partnership).}
+\date{December 2026}
+\subjclass[2020]{Primary 05B30; Secondary 05B20, 15B34, 68P20, 94A15}
+\keywords{private information retrieval, sub-packetization, weighted designs, Hadamard matrices, ill-conditioned sign matrices}
+\begin{document}
+\begin{abstract}
+We determine, to leading order, the least number $\eta(2M+1,M)$ of $M$-element subsets of a set of $2M+1$ points that can be given positive weights so that every point carries the same total weight: it is $(2+o(1))\log M/\log\log M$ as $M\to\infty$. This settles the order left open in an earlier paper of the author. By a theorem of Zhu, Yan, Tang and Miao, $(M-1)\eta(N,M)$ is the least sub-packetization of a capacity-achieving linear scheme for private information retrieval from $N$ storage-constrained servers that each hold the fraction $M/N$ of the data. The upper bound comes from a chain of linear equations in which two applications of a Hadamard matrix multiply by a large radix. With $X=\log M$ and $Y=\log X$ we also obtain $\eta(2M+1,M)=2X/Y+2X\log Y/Y^2+O(X/Y^2)$, and a recursion of Euclidean type gives the same leading term at $N=dM\pm a$ for fixed $d\ge2$ and $a\ge1$.
+\end{abstract}
+\maketitle
+\section{Introduction}\label{sec:intro}
+Let $1\le M\le N$ be integers. An \emph{$(N,M)$-design} is a family of distinct $M$-element subsets of an $N$-element set, the \emph{blocks}, with a positive weight on each block, such that every point has \emph{load} one, the load of a point being the sum of the weights of the blocks that contain it. Write $\eta(N,M)$ for the least number of blocks of an $(N,M)$-design. Counting incidences shows that the weights sum to $N/M$. When $M$ divides $N$, the $N/M$ blocks of a partition do, with weights one. Otherwise unequal weights help. On five points the pairs $\{1,2\}$, $\{3,4\}$, $\{3,5\}$, $\{4,5\}$ with weights $1,\frac12,\frac12,\frac12$ form a $(5,2)$-design, and $\eta(5,2)=4$ by \cite[Theorem~1.1]{S}.
+
+We prove that $\eta(2M+1,M)=(2+o(1))\log M/\log\log M$ as $M\to\infty$, find the next term of the expansion, and show that the leading term is the same at $N=dM\pm a$ for fixed $d\ge2$ and $a\ge1$.
+
+\subsection*{Where the problem comes from}
+In private information retrieval, introduced by Chor, Kushilevitz, Goldreich and Sudan~\cite{CKGS}, a user downloads one of $K$ messages from $N$ servers without revealing to any server which message is wanted. Sun and Jafar~\cite{SJ} determined the capacity when every server stores all the messages. Tandon, Abdul-Wahid, Almoualem and Kumar~\cite{TAAK} introduced the storage-constrained model, in which each server stores uncoded only a fraction $M/N$ of the data, and Attia, Kumar and Tandon~\cite{AKT} determined its capacity. Capacity-achieving schemes cut each message into $F$ packets, and the number $F$, the sub-packetization, should be small; designs of such schemes are given in~\cite{AKT,WCJ1,WCJ2}.
+
+Zhu, Yan, Tang and Miao~\cite{ZYTM} reduced the question of the least $F$ to a combinatorial one. In their Problem~1 one chooses, for each set $S$ of $M$ servers, the fraction $\alpha_S\ge0$ of the data stored on exactly the servers in $S$, so that every server stores the same amount, and one asks for the least number $\eta^*$ of sets with $\alpha_S>0$. After rescaling the $\alpha_S$ this number is $\eta(N,M)$. Theorem~3 of~\cite{ZYTM} states that for $M\ge2$ the least sub-packetization of a capacity-achieving linear scheme, with packets of unequal sizes allowed, is
+\begin{equation}\label{eq:F}
+ F^*=(M-1)\,\eta(N,M).
+\end{equation}
+
+\subsection*{What was known}
+Zhu, Yan, Tang and Miao prove $\eta(N,M)\ge\max\{\lceil N/M\rceil,\lceil N/(N-M)\rceil\}$ \cite[Lemma~7]{ZYTM} and give a general construction with at most $N/\gcd(N,M)$ blocks \cite[Theorem~6 and Remark~2]{ZYTM}; the same number of blocks is used by the equal-weight scheme of Shrivastava and Sarvepalli~\cite{SS}. For $N=dM\pm1$ they give a design with about $d+M/2$ blocks \cite[Corollary~3]{ZYTM}. The paper~\cite{S} determines $\eta(N,M)$ whenever $\min\{M,N-M\}\le6$, shows that $N\mapsto\eta(N,M)$ grows by exactly one per $M$ added points once $N\ge2M^2$, and proves, for $d\ge2$ and $M\ge2$,
+\[
+ \eta(dM\pm1,M)\le d-2+4\log_2(2M+1)
+\]
+\cite[Theorem~1.3]{S}. In the other direction, Theorem~1.4 of~\cite{S} gives, when $\gcd(N,M)=1$,
+\[
+ \eta(N,M)\ge(2-o(1))\frac{\log M}{\log\log M}\qquad(M\to\infty).
+\]
+The second question in \cite[Section~8]{S} reads: at $N=2M+1$ the true order of $\eta(N,M)$ lies between $\log M/\log\log M$ and $\log M$; which is it?
+
+\subsection*{Results}
+The order is the smaller one, and the constant is that of the lower bound.
+
+\begin{theorem}\label{main}
+As $M\to\infty$,
+\[
+ \eta(2M+1,M)=(2+o(1))\frac{\log M}{\log\log M}.
+\]
+\end{theorem}
+
+So about $2\log M/\log\log M$ blocks are needed and are enough, which for large $M$ is far fewer than the $4\log_2(2M+1)$ of the earlier designs.
+
+The third question in \cite[Section~8]{S} asks whether the recursive design with $2j-1$ blocks at $N=2^j-1$, $M=2^{j-1}-1$ \cite[Theorem~1.3(a)]{S} is optimal. By Theorem~\ref{main} the minimum there is $(2\log2+o(1))\,j/\log j$, so for every sufficiently large $j$ that design is not optimal. For $j=3$ it is optimal \cite[Section~8]{S}.
+
+The construction and the lower bound agree to one more term.
+
+\begin{theorem}\label{precision}
+Put $X=\log M$, $Y=\log X$ and $V=2X/\eta(2M+1,M)$, with natural logarithms. As $M\to\infty$,
+\[
+ Y-\log Y-\log4+o(1)\le V\le Y-\log Y-\log2+o(1).
+\]
+In particular,
+\[
+ \eta(2M+1,M)=\frac{2X}{Y}+\frac{2X\log Y}{Y^2}+O\Bigl(\frac{X}{Y^2}\Bigr).
+\]
+\end{theorem}
+
+For other numbers of points we use a recursion that follows the Euclidean algorithm on the pair $(M,a)$, where $N=dM+a$.
+
+\begin{theorem}\label{offsets}
+\begin{enumerate}
+\item[(a)] For $1\le M\le N/2$,
+\[
+ \eta(N,M)\le\frac NM+O\Bigl(\log\frac{2M}{\gcd(N,M)}\Bigr),
+\]
+with an absolute implied constant.
+\item[(b)] Let $d\ge2$ and $a\ge1$ be integers, which may depend on $M$, with $d+\log a=o(\log M/\log\log M)$. Then
+\[
+ \eta(dM\pm a,M)=(2+o(1))\frac{\log M}{\log\log M}\qquad(M\to\infty).
+\]
+\item[(c)] Let $0<a<M$, put $M'=M/\gcd(M,a)$, and suppose that $M'\to\infty$ while the Euclidean algorithm on $(M,a)$ takes $(\log M')^{o(1)}$ divisions. If $d\ge2$ is an integer with $d=o(\log M'/\log\log M')$, then
+\[
+ \eta(dM+a,M)=(2+o(1))\frac{\log M'}{\log\log M'}.
+\]
+\end{enumerate}
+\end{theorem}
+
+For instance $M=j^2+1$ and $a=j$ need two divisions for $j\ge2$, and multiplying $M$ and $a$ by a common integer changes neither the quotients nor $M'$. By~\eqref{eq:F}, part (b) gives the sub-packetization.
+
+\begin{corollary}\label{packets}
+For fixed integers $d\ge2$ and $a\ge1$, the least sub-packetization of a capacity-achieving linear scheme in the model of~\cite{ZYTM} with $N=dM\pm a$ servers is $(2+o(1))M\log M/\log\log M$ as $M\to\infty$.
+\end{corollary}
+
+\subsection*{The idea of the construction}
+The lower bound says that the weights of a design with $m$ blocks cannot have a denominator much larger than $m^{m/2}$. To come near it one needs integer matrices with small entries whose inverses have entries of that size. Here is the mechanism. Let $v_1,\dots,v_h$ be the columns of a Hadamard matrix of order $h$, and tie unknowns $x_1,\dots,x_h$ and $y\in\R^h$ by the equations $2y=\sum_iv_ix_i+\cdots$ and $2x_{i+1}=v_i^\top y+\cdots$. Since $v_i^\top v_j=h\delta_{ij}$, eliminating $y$ gives $x_{i+1}=(h/4)x_i+\cdots$. Two applications of a sign matrix have multiplied by the radix $h/4$. A chain of $s$ such steps has about $2s$ unknowns and reaches numbers of size $(h/4)^s$. With $h$ about $\log M/(\log\log M)^2$ and $s$ about $\log M/\log\log M$ this is the size of $M$, with $(2+o(1))\log M/\log\log M$ unknowns.
+
+Three things then have to be arranged. The total must be exactly $M$, for every $M$: a few more unknowns supply digits in the radix of the chain. The solution of the system and the solution of the transposed system must both be positive, which fixes the signs in the equations. And the system, whose coefficients are $0,\pm1,\pm2$, has to become a family of $M$-subsets of $2M+1$ points; Lemma~\ref{lift} does this, adding two blocks for each group of unknowns and one more.
+
+\subsection*{Related work on ill-conditioned matrices}
+Sign matrices and $(0,1)$ matrices whose inverses have very large entries were studied by Graham and Sloane~\cite{GS} under the name anti-Hadamard matrices. H\aa stad~\cite{H} constructed threshold gates on $n$ inputs, $n$ a power of two, that need weights of size $n^{(1/2-o(1))n}$, and Alon and V\~u~\cite{AV} extended his construction to all $n$ and showed that the largest entry of the inverse of an $n\times n$ matrix with entries in $\{0,1\}$ is $n^{(1/2+o(1))n}$. Hansen, Ibsen-Jensen, Podolskii and Tsigaridas~\cite{HIPT} gave an explicit sign matrix of order $n$ whose inverse is entrywise nonnegative and has entries larger than $n^{cn}$ for a constant $c>0$.
+
+One of the applications in~\cite{AV} is close to the present problem. A regular multi-hypergraph is called \emph{indecomposable} if no proper nonempty part of its edges is regular. Let $D(n)$ be the largest degree of an indecomposable multi-hypergraph on $n$ vertices. The question of the size of $D(n)$ comes from game theory; see Graver's survey~\cite{Gr}. In the same language, a weighted family of sets with all loads equal to one is a balanced collection in the sense of Shapley~\cite{Sh}. Theorem~3.5.1 of~\cite{AV} gives $D(n)=n^{(1/2+o(1))n}$, the upper bound being due to Huckemann, Jurkat and Shapley. In its proof, a nonsingular $(0,1)$ matrix $K$ for which the solution of $Kw=\one$ is nonnegative yields an indecomposable multi-hypergraph whose degree is the least common denominator of the entries of $w$. The incidence matrix of a design with the fewest blocks contains such a matrix (Section~\ref{sec:lower}), and the common denominator is a multiple of $M/\gcd(N,M)$. Hence
+\[
+ \frac{M}{\gcd(N,M)}\le D\bigl(\eta(N,M)\bigr),
+\]
+and the lower bound for $\eta$ is an instance of the upper bound for $D$. Theorem~\ref{main} goes in the other direction and needs more than a large denominator. Every $M$ must occur, and the matrix must extend to $2M+1$ rows of load one with all column sums equal to $M$. The construction below is self-contained.
+
+\subsection*{Organization}
+Section~\ref{sec:lower} recalls the lower bound and puts designs in a form with signs. Section~\ref{sec:lift} contains the conversion lemma. Section~\ref{sec:chain} sets up the chain, and Section~\ref{sec:total} chooses the digits and proves Theorem~\ref{main}. Section~\ref{sec:precision} proves Theorem~\ref{precision}, and Section~\ref{sec:euclid} proves Theorem~\ref{offsets}. A table of symbols is at the end. All logarithms are natural unless a base is shown, and $\one$ is a column of ones whose length is clear from the context.
+
+\begin{center}
+\begin{tabular}{lll}
+Result & Uses & Proved in\\ \hline
+Theorem~\ref{main}, lower bound & Lemma~\ref{det} & Section~\ref{sec:lower}\\
+Theorem~\ref{main}, upper bound & Lemma~\ref{lift}, Propositions~\ref{chain} and~\ref{count} & Sections~\ref{sec:lift}--\ref{sec:total}\\
+Theorem~\ref{precision} & Lemmas~\ref{det}, \ref{lift} and~\ref{orders}, Proposition~\ref{chain} & Section~\ref{sec:precision}\\
+Theorem~\ref{offsets} & Theorem~\ref{main}, Lemmas~\ref{det} and~\ref{euclid} & Section~\ref{sec:euclid}
+\end{tabular}
+\end{center}
+
+\section{The lower bound and the sign form}\label{sec:lower}
+The following is \cite[Theorem~1.4]{S}. We recall the short proof because the inequality itself, and not only its asymptotic consequence, is used in Section~\ref{sec:precision}.
+
+\begin{lemma}\label{det}
+Let $1\le M<N$, $m=\eta(N,M)$ and $M'=M/\gcd(N,M)$. Then
+\[
+ 2^mM'\le(m+1)^{(m+1)/2}.
+\]
+Consequently $\eta(N,M)\ge(2-o(1))\log M'/\log\log M'$ as $M'\to\infty$.
+\end{lemma}
+\begin{proof}
+Take an $(N,M)$-design with $m$ blocks and weights $w$. The incidence vectors of its blocks are linearly independent \cite[Lemma~2.5]{S}: otherwise a multiple of a dependence could be added to $w$ until a first weight vanishes, giving a design with fewer blocks. Choose $m$ points for which the $m\times m$ incidence matrix $K$ is invertible. Then $Kw=\one$, so by Cramer's rule every weight is an integer divided by $\det K$, and so is their sum $N/M$. Hence $M'$ divides $\det K$.
+
+Replace each entry $\kappa$ of $K$ by $1-2\kappa$ and border the result by a first row and a first column of ones. Subtracting the first row from the others leaves $-2K$ in the lower right corner, so the bordered matrix, a sign matrix of order $m+1$, has determinant $\pm2^m\det K$. By Hadamard's inequality~\cite{Had} this is at most $(m+1)^{(m+1)/2}$ in absolute value. Taking logarithms gives $(m+1)\log(m+1)\ge2\log M'$, which forces $m\ge(2-o(1))\log M'/\log\log M'$.
+\end{proof}
+
+We shall build designs as sign matrices.
+
+\begin{lemma}\label{signs}
+Let $1\le M<N$. Suppose a matrix with entries $\pm1$ has $N$ rows, every column has exactly $M$ entries equal to $-1$, and positive weights on the columns give every row the same weighted sum. Then $\eta(N,M)$ is at most the number of columns. If the weights are scaled to have sum $N$, the common row sum is $N-2M$. Conversely, an $(N,M)$-design with $m$ blocks gives such a matrix with $m$ columns.
+\end{lemma}
+\begin{proof}
+Let the rows be the points and let the block of a column be the set of its entries $-1$. If the weights have sum $W$ and the rows have weighted sum $\rho$, the blocks containing a given point have total weight $(W-\rho)/2$. Counting incidences, $N(W-\rho)/2=MW$, so this load is $MW/N>0$, and $\rho=N-2M$ when $W=N$. Divide the weights by $MW/N$ and merge columns with the same block. For the converse put $-1$ in the blocks and $+1$ elsewhere.
+\end{proof}
+
+A column has $M$ entries $-1$ exactly when its sum is $N-2M$. For $N=2M+1$ we therefore look for sign matrices with $2M+1$ rows, all column sums one, and positive column weights giving every row the weighted sum one.
+
+\section{A conversion to signs}\label{sec:lift}
+Let $C$ be an integer matrix whose $n$ columns are partitioned into $g$ nonempty groups. A row is \emph{sparse} in a group if its entries in the columns of the group all lie in $\{0,2\}$ or all lie in $\{0,-2\}$; a row that vanishes on the group is sparse. A row is \emph{full} in a group if its entries there all lie in $\{-1,1\}$. A row may be sparse in one group and full in another.
+
+\begin{lemma}\label{lift}
+Suppose that every row of $C$ is sparse or full in every group, and that
+\[
+ Cw=2\cdot\one,\qquad C^\top c=2\cdot\one,\qquad w>0,\qquad c>0,\quad c\text{ integral}.
+\]
+Put $M=\sum_ic_i$. If for each group the sum of $c_i$ over the rows that are full in that group is even, then
+\[
+ \eta(2M+1,M)\le n+2g+1 .
+\]
+\end{lemma}
+\begin{proof}
+Computing $c^\top Cw$ in two ways gives $\sum_jw_j=\sum_ic_i=M$. We build a sign matrix with $2M+1$ rows and $n+2g+1$ columns as in Lemma~\ref{signs}. Its rows are $c_i$ copies of row $i$ of $C$ for each $i$, the \emph{main} rows, $M$ in number, and $M+1$ \emph{auxiliary} rows. Its columns are the $n$ columns of $C$ with their weights $w_j$, two \emph{new} columns for each group, each of weight $W/2$ where $W$ is the sum of the $w_j$ over the group, and one last column of weight one.
+
+\emph{Main rows.} Fix a group. On a copy of a row that is sparse in the group, with entries in $\{0,2\varepsilon\}$, $\varepsilon=\pm1$, subtract $\varepsilon$ from each entry in the columns of the group and put $\varepsilon$ in both new columns of the group. The entries are now signs, and the weighted sum of the row over the group and its two new columns is unchanged, since $-\varepsilon W+2\varepsilon W/2=0$. On a copy of a row that is full in the group keep the entries and put opposite signs in the two new columns, which adds nothing to the weighted sum. The number of copies that are full in the group is even by hypothesis; give half of them the signs $(+,-)$ in the new columns and the other half $(-,+)$. After this has been done for every group, each main row has weighted sum two over the columns so far.
+
+\emph{Column sums over the main rows.} Let $\sigma$ be the sum of $\varepsilon$ over the copies that are sparse in the group. Since $C^\top c=2\cdot\one$, a column of the group now has sum $2-\sigma$ over the main rows, and each new column of the group has sum $\sigma$, the full copies cancelling.
+
+\emph{Auxiliary rows.} In an auxiliary row give the two new columns of the group a common sign and all columns of the group the opposite sign; the row then has weighted sum zero over the group. Choose the common sign to be $+$ in exactly $(M+2-\sigma)/2$ of the $M+1$ auxiliary rows. This is an integer between $1$ and $M+1$: we have $|\sigma|\le M$, and $\sigma\equiv M\pmod2$ because $\sigma$ has the parity of the number of sparse copies, which differs from $M$ by the even number of full copies. Over the auxiliary rows each new column then sums to $1-\sigma$ and each column of the group to $\sigma-1$, so every column so far has sum one.
+
+\emph{The last column.} Put $-1$ on the main rows and $+1$ on the auxiliary rows. Its sum is $-M+(M+1)=1$. Every main row now has weighted sum $2-1=1$ and every auxiliary row $0+1=1$. All weights are positive. Lemma~\ref{signs} applies.
+\end{proof}
+
+\section{A chain with a large radix}\label{sec:chain}
+Fix a power of two $b\ge4$, put $h=4b$, and fix an integer $s\ge2$. Split the indices $1,\dots,s-1$ into consecutive groups of length $h$, followed by one shorter group if $h$ does not divide $s-1$. There are $k=\lceil(s-1)/h\rceil$ groups. Give each group $h$ coordinates of its own, so that there are $kh$ coordinates in all. For each index $i$ let $v_i\in\R^{kh}$ be a column of the Sylvester matrix of order $h$~\cite{Syl}, placed on the coordinates of the group of $i$ and extended by zero, with different columns for different indices of a group. Thus
+\[
+ v_i^\top v_j=h\,\delta_{ij}.
+\]
+If the last group has odd length it has fewer than $h$ indices, and we fix one more column $v_*$ of the Sylvester matrix on its coordinates, different from the columns already used there. We put $\delta=1$ in that case and $\delta=0$ otherwise; every term and every equation that carries a star is omitted when $\delta=0$. Let $F$ be the set of first indices of the groups and $L$ the set of last indices, and put
+\[
+ \phi=\sum_{i\in F}v_i,\qquad\lambda=\sum_{i\in L}v_i .
+\]
+Each group contributes one column to each sum, so $\phi$ and $\lambda$ are sign vectors.
+
+Let $t=24b$ and let $A$ be an $s\times t$ matrix with entries in $\{0,1\}$ and row sums $\alpha_1,\dots,\alpha_s$. The unknowns are $u\in\R^t$, $x\in\R^s$, $y\in\R^{kh}$ and, if $\delta=1$, a number $x_*$. The equations are
+\begin{align}
+ 2u&=2\cdot\one,\label{eq:u}\\
+ 2x_i-2(Au)_i-v_{i-1}^\top y&=2\qquad(1\le i\le s),\label{eq:x}\\
+ 2x_*-v_*^\top y&=2,\label{eq:star}\\
+ 2y-\sum_{i=1}^{s-1}v_ix_i&=2\phi,\label{eq:y}
+\end{align}
+where the term with $v_0$ is absent. Now multiply the equation of \eqref{eq:y} for the coordinate $j$ by $\phi_j$, and replace the unknown $y_j$ by $\lambda_jy_j$. All right sides are then equal to two. Let $C$ be the coefficient matrix of the resulting system, a square matrix of order
+\[
+ n=t+s+\delta+kh .
+\]
+Its columns are grouped as follows: the $t$ columns of $u$ form one group; for each group of indices, the columns of the $x_i$ with $i$ in the group form a group; $x_s$, together with $x_*$ if present, forms a group; and for each group of indices its $h$ columns of $y$ form a group. There are $g=2k+2$ groups.
+
+\begin{proposition}\label{chain}
+The matrix $C$ satisfies the hypotheses of Lemma~\ref{lift}, with
+\begin{equation}\label{digits}
+ \sum_ic_i=T+\sum_{i=1}^s\alpha_i\rho_i,\qquad T=t+\delta+\phi^\top\lambda+\sum_{i=1}^s\beta_i\rho_i,
+\end{equation}
+where $\beta_i=1+2b\,\mathbf 1_{\{i-1\in F\}}$, with $\mathbf 1_{\{\cdot\}}$ the indicator of a condition, and the odd integers $\rho_i$ are given by
+\begin{equation}\label{reverse}
+ \rho_s=1,\qquad\rho_i=1+2b\,\mathbf 1_{\{i\in L\}}+b\,\rho_{i+1}\quad(1\le i<s).
+\end{equation}
+Neither $T$ nor the $\rho_i$ depend on $A$. The number $\phi^\top\lambda$ is $h$ if the last group has a single index and zero otherwise.
+\end{proposition}
+\begin{proof}
+We check the kinds of the rows, solve the system and its transpose by eliminating $y$ and $z$ with the orthogonality of the $v_i$, and then verify the parities and add up the entries of $c$.
+
+\emph{Rows.} A row of \eqref{eq:u} has a single entry $2$. Row $i$ of \eqref{eq:x} has entries $0$ and $-2$ in the columns of $u$, the entry $2$ at $x_i$, the entries of $-v_{i-1}$ times those of $\lambda$, which are signs, in the $y$ columns of the group of $i-1$, and zeros elsewhere. The row of \eqref{eq:star} has $2$ at $x_*$ and signs in the $y$ columns of the last group. The row of \eqref{eq:y} for a coordinate $j$ has the entry $2\phi_j\lambda_j$ at $y_j$, the signs $-\phi_jv_{i,j}$ at the $x_i$ of its group, where $v_{i,j}$ is the $j$th entry of $v_i$, and zeros elsewhere. So every row is sparse or full in every group.
+
+\emph{The solution $w$.} By \eqref{eq:u}, $u=\one$ and $(Au)_i=\alpha_i$. By \eqref{eq:y}, $y=\phi+\frac12\sum_{i<s}v_ix_i$, so by orthogonality $v_i^\top y=h\,\mathbf 1_{\{i\in F\}}+\frac h2x_i$ for $i<s$ and $v_*^\top y=0$. Then \eqref{eq:star} gives $x_*=1$ and \eqref{eq:x} gives
+\begin{equation}\label{forward}
+ x_i=\beta_i+\alpha_i+b\,x_{i-1},\qquad x_0=0 .
+\end{equation}
+In particular $x_i\ge1$ and $x_i\ge b\,x_{i-1}+1$. The unknowns that replaced $y$ are the numbers $\lambda_jy_j$, and we show that they are positive. Take a group with first index $f$ and last index $\ell$ and one of its coordinates $j$. Then $\phi_j=v_{f,j}$, $\lambda_j=v_{\ell,j}$ and
+\[
+ \lambda_jy_j=v_{\ell,j}v_{f,j}+\tfrac12x_\ell+\tfrac12\sum_{f\le i<\ell}v_{\ell,j}v_{i,j}\,x_i .
+\]
+If $f=\ell$ this is $1+\frac12x_\ell>0$. Otherwise it is at least $\frac12\bigl(x_\ell-\sum_{f\le i<\ell}x_i\bigr)-1$. The sum is less than $x_\ell/(b-1)$ and $x_\ell\ge b+1$, so
+\[
+ x_\ell-\sum_{f\le i<\ell}x_i>\frac{(b+1)(b-2)}{b-1}\ge\frac{10}3>2 .
+\]
+Thus $w>0$.
+
+\emph{The solution $c$.} Write the entries of $c$ as $\pi\in\R^t$ on the rows of \eqref{eq:u}, $\rho\in\R^s$ on the rows of \eqref{eq:x}, $\rho_*$ on \eqref{eq:star}, and $\phi_jz_j$ on the row of \eqref{eq:y} for the coordinate $j$, with $z\in\R^{kh}$. Taking the changes of sign into account, the equations $C^\top c=2\cdot\one$ for the columns of $u$, of $x$, of $x_*$ and of $y$ read
+\[
+ 2\pi-2A^\top\rho=2\cdot\one,\qquad 2\rho_i-v_i^\top z=2\ \ (i<s),\qquad 2\rho_s=2,\qquad 2\rho_*=2,
+\]
+\[
+ 2z-\sum_{i=1}^{s-1}v_i\rho_{i+1}-\delta\,v_*\rho_*=2\lambda .
+\]
+Hence $\rho_s=\rho_*=1$, $\pi=\one+A^\top\rho$ and
+\begin{equation}\label{zeq}
+ z=\lambda+\tfrac12\Bigl(\sum_{i=1}^{s-1}v_i\rho_{i+1}+\delta\,v_*\Bigr).
+\end{equation}
+By orthogonality $v_i^\top z=h\,\mathbf 1_{\{i\in L\}}+\frac h2\rho_{i+1}$, which gives \eqref{reverse}. Since $b$ is even every $\rho_i$ is an odd positive integer, and $\rho_i\ge b\rho_{i+1}+1$. The entries of $\pi$ are positive integers. On the coordinates of a group, $2(z-\lambda)$ is a signed sum of the numbers $\rho_{i+1}$ over the indices $i$ of the group, with one more term $\pm1$ if the group is the last one and has odd length. In every case the number of odd terms is even, so $z$ is integral.
+
+For positivity take again a group with first index $f$, last index $\ell$ and a coordinate $j$, and let $\delta'=\delta$ for the last group and $\delta'=0$ otherwise. Then
+\[
+ \phi_jz_j=v_{f,j}v_{\ell,j}+\tfrac12\rho_{f+1}+\tfrac12\sum_{f<i\le\ell}v_{f,j}v_{i,j}\,\rho_{i+1}+\tfrac12\delta'v_{f,j}v_{*,j} .
+\]
+If $f=\ell$, the group is the last one, $\delta=1$ and $\rho_{f+1}=\rho_s=1$, so $\phi_jz_j\ge1+\frac12-\frac12=1$. Otherwise $\phi_jz_j\ge\frac12\bigl(\rho_{f+1}-\sum_{f<i\le\ell}\rho_{i+1}\bigr)-1-\frac12\delta'$. The sum is less than $\rho_{f+1}/(b-1)$ and $\rho_{f+1}\ge b+1$, so the bracket exceeds $10/3>2+\delta'$. Thus $c>0$, and $c$ is integral.
+
+\emph{Parities.} No row is full in the group of $u$ or in the group of $x_s$. In the $y$ columns of a group of indices the full rows are the rows of \eqref{eq:x} with $i-1$ in the group, and \eqref{eq:star} for the last group. Their entries of $c$ are the $\rho_{i+1}$ with $i$ in the group, and $\rho_*=1$: an even number of odd integers. In the $x$ columns of a group with first index $f$ the full rows are the rows of \eqref{eq:y} for its coordinates, and their entries of $c$ sum to
+\[
+ v_f^\top z=h\,\mathbf 1_{\{f\in L\}}+\tfrac h2\rho_{f+1},
+\]
+which is even because $h/2=2b$.
+
+\emph{The total.} We have $\sum_j\pi_j=t+\sum_i\alpha_i\rho_i$, and $\phi^\top z=\phi^\top\lambda+\frac h2\sum_{i\in F}\rho_{i+1}$ by \eqref{zeq}. Adding $\sum_i\rho_i$ and $\rho_*$ gives \eqref{digits}. Finally $\phi^\top\lambda=h$ times the number of groups with a single index, and only the last group can have a single index.
+\end{proof}
+
+\begin{example}\label{smallest}
+Let $b=4$ and $s=2$. Then $h=16$, $t=96$, there is one group, with the single index $1$, and $\delta=1$. With all $\alpha_i=0$ we get $x=(1,13)$, $x_*=1$, $y=\frac32v_1$, $\rho=(13,1)$, $z=\frac32v_1+\frac12v_*$, and $T=96+1+16+(13+9)=135$. The matrix $C$ has $n=115$ columns in $g=4$ groups, and Lemma~\ref{lift} gives a $(271,135)$-design with at most $124$ blocks. This is far from optimal at this size, where \cite[Theorem~1.3(a)]{S} gives $32$ blocks. The gain comes with longer chains: each further index adds one unknown $x_i$ and, on average, one coordinate of $y$, and multiplies $M$ by about $b$.
+\end{example}
+
+\section{Choosing the total}\label{sec:total}
+We now choose $s$ and $A$ so that the total in \eqref{digits} is a given $M$.
+
+\begin{proposition}\label{count}
+Let $b\ge4$ be a power of two and $M\ge44b+1$. Choose $s\ge2$ with
+\begin{equation}\label{schoice}
+ 16\,b^{s-1}\le M-28b-1<16\,b^s .
+\end{equation}
+Then, with $k=\lceil(s-1)/4b\rceil$ and $\delta\in\{0,1\}$,
+\[
+ \eta(2M+1,M)\le s+4bk+\delta+24b+4k+5\le2s+O\Bigl(b+\frac sb\Bigr).
+\]
+\end{proposition}
+\begin{proof}
+By \eqref{reverse}, $\rho_i\ge b\rho_{i+1}$, and unrolling the recursion,
+\[
+ b^{s-1}\le\rho_1\le\sum_{j=0}^{s-1}b^j+2b\sum_{j=0}^{s-2}b^j\le\frac{3b}{b-1}\,b^{s-1}\le4b^{s-1}.
+\]
+Since $\beta_1=1$, $\beta_i\le1+2b$ and $\rho_i\le\rho_1b^{1-i}$,
+\[
+ \sum_{i=1}^s\beta_i\rho_i\le\rho_1\Bigl(1+\frac{1+2b}{b-1}\Bigr)=\frac{3b}{b-1}\,\rho_1\le4\rho_1 .
+\]
+With $t=24b$, $\delta\le1$ and $\phi^\top\lambda\le4b$ this gives $24b\le T\le28b+1+16b^{s-1}\le M$.
+
+Divide $M-T$ by $\rho_1$, then each remainder by the next $\rho_i$, up to $\rho_s$, and let $\alpha_i$ be the quotient of the division by $\rho_i$. Since $T\ge24b$, we have $M-T<16b^s+4b+1$, and $\rho_1\ge b^{s-1}$, so
+\[
+ \alpha_1<16b+\frac{4b+1}{b^{s-1}}<24b .
+\]
+For $i\ge2$ the dividend is less than $\rho_{i-1}$, so $\alpha_i<\rho_{i-1}/\rho_i\le b+(1+2b)/\rho_i\le3b+1$. Since $\rho_s=1$ the last remainder is zero, and $M=T+\sum_i\alpha_i\rho_i$. Every $\alpha_i$ is at most $t=24b$, so there is an $s\times t$ matrix $A$ with entries in $\{0,1\}$ and row sums $\alpha_i$; for instance let the first $\alpha_i$ entries of row $i$ be one. By Proposition~\ref{chain} and Lemma~\ref{lift},
+\[
+ \eta(2M+1,M)\le n+2g+1=s+4bk+\delta+24b+4k+5 ,
+\]
+and $4bk\le s-1+4b$, $k\le(s-1)/4b+1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Since $\gcd(2M+1,M)=1$, the lower bound is Lemma~\ref{det}. For the upper bound let $b$ be the largest power of two not exceeding $\log M/(\log\log M)^2$; for large $M$ we have $b\ge4$ and $M\ge44b+1$. Then $\log b=(1+o(1))\log\log M$, and \eqref{schoice} gives $(s-1)\log b\le\log M$, so $s\le(1+o(1))\log M/\log\log M$. Also $b=o(\log M/\log\log M)$ and $b\to\infty$. Proposition~\ref{count} gives $\eta(2M+1,M)\le(2+o(1))\log M/\log\log M$.
+\end{proof}
+
+\section{The second-order estimate}\label{sec:precision}
+Two changes to the chain remove the loss in the choice of the radix. The groups get different lengths, each using all the columns of a Hadamard matrix, and the digits are written in binary.
+
+\begin{lemma}\label{orders}
+Call an integer $h\ge16$ \emph{available} if $h=2^\mu12^\nu$ with integers $\mu,\nu\ge0$. Every available $h$ is divisible by eight and is the order of a Hadamard matrix, and the ratio of consecutive available numbers tends to one.
+\end{lemma}
+\begin{proof}
+If $\nu=0$ then $\mu\ge4$, if $\nu=1$ then $\mu\ge1$, and $12^\nu$ is divisible by $16$ for $\nu\ge2$; so $8$ divides $h$. Tensor products of Hadamard matrices are Hadamard matrices, so it is enough to have orders two and twelve. For twelve we use Paley's matrix~\cite{Pal}. Let $Q_{ij}=\chi(i-j)$ for $i,j$ in the field with eleven elements, where $\chi$ is the quadratic character and $\chi(0)=0$. Since $-1$ is not a square modulo $11$, $Q^\top=-Q$. Also $Q\one=0$, and $QQ^\top=11I-J$ with $J$ the all-ones matrix: for $i\ne j$ the map $k\mapsto(i-k)/(j-k)$ is a bijection from the field without $j$ to the field without $1$, so $\sum_k\chi(i-k)\chi(j-k)=-\chi(1)=-1$. Hence $(Q-I)(Q-I)^\top=12I-J$, and $Q-I$ bordered by a first row and a first column of ones is a Hadamard matrix.
+
+For the last statement, $\theta=\log_212$ is irrational. Given $\varepsilon>0$, two of the fractional parts of $\nu\theta$, $0\le\nu\le\lceil1/\varepsilon\rceil$, differ by less than $\varepsilon$, and the multiples of the difference of their indices have fractional parts that meet every interval of length $\varepsilon$ on the circle. So there is $\nu_0$ such that the fractional parts of $\nu\theta$, $\nu\le\nu_0$, meet every such interval. For a real number $\tau\ge\nu_0\theta+1$ choose $\nu\le\nu_0$ with $\tau-\nu\theta$ within $\varepsilon$ above an integer $\mu$, which is then nonnegative: $\mu+\nu\theta$ lies in $[\tau-\varepsilon,\tau]$. Thus every interval $[2^{-\varepsilon}H,H]$ with $H$ large contains an available number.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{precision}]
+For the first inequality we choose group lengths whose radices multiply to about $M$, run the chain with them, and count the blocks. The second inequality is Lemma~\ref{det}.
+
+\emph{The groups.} Let $f(h)=h\log(h/4)$, an increasing function with $f(16)=16\log4$. Start with the budget $E_0=\log(M/32)$. At step $j$ let $h_j$ be the largest available number with $f(h_j)\le E_j$ and put $E_{j+1}=E_j-f(h_j)$; stop when the budget is less than $16\log4$. Repetitions are allowed. Let $l=\sum_jh_j$ and $s=l+1$. The indices $1,\dots,l$ are split into consecutive groups of lengths $h_0,h_1,\dots$; for an index $i$ in a group of length $h$ put $b_i=h/4$, an even integer at least four. With $P=\prod_{i=1}^lb_i$ we have $\log P=\sum_jf(h_j)$, so
+\begin{equation}\label{Pbounds}
+ 32P\le M<32\cdot4^{16}P .
+\end{equation}
+
+\emph{Sizes.} Since $2h_j$ is available, $E_j<f(2h_j)$, and $f(2h)\le3f(h)$ for $h\ge16$, so $E_{j+1}<\frac23E_j$. By Lemma~\ref{orders} the next available number after $h_0$ is $(1+o(1))h_0$, so $E_1=o(f(h_0))$ as $M\to\infty$. The function $f(h)/h^2$ decreases for $h\ge16$ and $h_j\le h_0$, so for $j\ge1$
+\[
+ \Bigl(\frac{h_j}{h_0}\Bigr)^2\le\frac{f(h_j)}{f(h_0)}\le\Bigl(\frac23\Bigr)^{j-1}\frac{E_1}{f(h_0)} .
+\]
+Hence $l=(1+o(1))h_0$ and the number $k$ of groups is $O(\log l)$. Moreover $\sum_jh_j\log(l/h_j)=o(l)$: the term $j=0$ is $o(l)$, and for the others we use $x\log(1/x)\le2\sqrt x/e$ on $(0,1]$. Since $\log P=\sum_jh_j\log(h_j/4)$, this and \eqref{Pbounds} give
+\begin{equation}\label{Xl}
+ X=\log M=l\log(l/4)+o(l).
+\end{equation}
+
+\emph{The chain.} Use the construction of Section~\ref{sec:chain} with these groups: a group of length $h$ has $h$ coordinates and its vectors $v_i$ are all the columns of a Hadamard matrix of order $h$. Every group has even length at least $16$, there is no starred column, $\delta=0$, $\phi^\top\lambda=0$, and $y$ has $l$ coordinates. Let $t$ be the least integer with
+\[
+ 2^t>32\cdot4^{16}+3l+1,
+\]
+and replace \eqref{eq:u} by the equations
+\[
+ 2u_j-2\sum_{i<j}u_i=2\qquad(1\le j\le t),
+\]
+whose solution is $u_j=2^{j-1}$. Each column $u_j$ is now a group by itself, so that these rows remain sparse in every group. For a matrix $A$ with entries in $\{0,1\}$ the number $\alpha_i=(Au)_i$ is the integer whose binary digits are the entries of row $i$, and can be any integer from $0$ to $2^t-1$. There are $g=t+2k+1$ groups and $n=t+s+l$ columns.
+
+The proof of Proposition~\ref{chain} goes through, with $h$ and $b$ replaced by the order and the radix of the group concerned. The recursions become
+\[
+ x_1=1+\alpha_1,\qquad x_{i+1}=\beta_{i+1}+\alpha_{i+1}+b_ix_i,\qquad
+ \rho_s=1,\qquad\rho_i=1+2b_i\mathbf 1_{\{i\in L\}}+b_i\rho_{i+1}
+\]
+for $1\le i\le l$, with $\beta_1=1$ and $\beta_{i+1}=1+2b_i\mathbf 1_{\{i\in F\}}$, and the formulas for $y$ and $z$ are unchanged. Within a group the radix is constant and at least four, so the two positivity arguments apply as they stand. The $\rho_i$ are odd because the $b_i$ are even, $z$ is integral because the groups have even length, and the parity conditions hold as before, the new groups of $u$ having no full rows. For the entries $\pi_j$ of $c$ on the new equations, the column of $u_j$ gives
+\[
+ \pi_j=1+(A^\top\rho)_j+\sum_{i>j}\pi_i ,
+\]
+so the $\pi_j$ are positive integers. Multiplying by $2^{j-1}$ and summing over $j$ gives $\sum_j\pi_j=2^t-1+\sum_i\alpha_i\rho_i$. The total is therefore $T+\sum_i\alpha_i\rho_i$ with
+\[
+ T=2^t-1+\sum_{i=1}^s\beta_i\rho_i .
+\]
+
+\emph{The digits.} Unrolling the recursion for $\rho$,
+\[
+ 1\le\frac{\rho_1}{P}=1+\sum_{i=1}^l\frac{1+2b_i\mathbf 1_{\{i\in L\}}}{b_i\cdots b_l}\le1+\sum_{r\ge1}4^{-r}+2\sum_{r\ge0}4^{-r}=4 .
+\]
+Since $b_i\rho_{i+1}\le\rho_i$ we have $\beta_{i+1}\rho_{i+1}\le\rho_{i+1}+2\rho_i$, so $\sum_i\beta_i\rho_i\le3\sum_i\rho_i\le4\rho_1\le16P$. As $2^t=O(l)$ and $P\ge4^l$, \eqref{Pbounds} gives $T\le M$ for large $M$. Divide $M-T$ successively by $\rho_1,\dots,\rho_s$ as in Section~\ref{sec:total}. The first quotient is at most $M/P<32\cdot4^{16}$, and the quotient of the division by $\rho_{i+1}$ is less than $\rho_i/\rho_{i+1}\le3b_i+1\le3l+1$. All quotients are below $2^t$, and $\rho_s=1$, so $M=T+\sum_i\alpha_i\rho_i$ for suitable $A$.
+
+\emph{The count.} Lemma~\ref{lift} gives
+\[
+ \eta(2M+1,M)\le n+2g+1=s+l+t+2(2k+t+1)+1=2l+O(\log l).
+\]
+Put $U=X/l$. By \eqref{Xl}, $U=\log(l/4)+o(1)$ and $Y=\log X=\log l+\log U$, so $U+\log U=Y-\log4+o(1)$. The function $u+\log u$ has derivative at least one, and its value at $u=Y-\log Y-\log4$ is $Y-\log4+o(1)$; hence $U=Y-\log Y-\log4+o(1)$. Since $V\ge2X/(2l+O(\log l))=U-o(1)$, the first inequality of the theorem follows.
+
+\emph{The other inequality.} Let $m=\eta(2M+1,M)$. By Lemma~\ref{det}, $2^mM\le(m+1)^{(m+1)/2}$, that is $m\log2+X\le\frac{m+1}2\log(m+1)$. With $X=mV/2$ this reads $V+2\log2\le\log m+o(1)$, and $\log m=\log2+Y-\log V$. Hence $V+\log V\le Y-\log2+o(1)$, and $V\le Y-\log Y-\log2+o(1)$ as before.
+
+Finally $V=Y-\log Y+O(1)$ gives
+\[
+ \eta(2M+1,M)=\frac{2X}{V}=\frac{2X}{Y}\Bigl(1+\frac{\log Y}{Y}+O\Bigl(\frac1Y\Bigr)\Bigr).\qedhere
+\]
+\end{proof}
+
+\section{Other offsets}\label{sec:euclid}
+For $0\le a\le M$ write $\tau(M,a)=\eta(2M+a,M)$, and put $\tau_1(m)=\eta(2m+1,m)$ for $m\ge1$ and $\tau_1(0)=1$. By Lemma~\ref{signs}, a design counted by $\tau(M,a)$ is a sign matrix with $2M+a$ rows, all column sums $a$, and positive column weights of sum $2M+a$ giving every row the weighted sum $a$. We also use two facts from \cite[Lemma~2.4]{S}: complementing the blocks gives $\eta(N,M)=\eta(N,N-M)$, and adding a disjoint block gives $\eta(N+M,M)\le\eta(N,M)+1$.
+
+\begin{lemma}\label{euclid}
+If $M=qa+r$ with integers $q\ge1$ and $0\le r<a$, then
+\[
+ \tau(M,a)\le1+\tau(a,r)+
+ \begin{cases}0,&q=1,\\ \tau_1(q-2),&q\ge2.\end{cases}
+\]
+\end{lemma}
+\begin{proof}
+Let $q=1$, so $M=a+r$. Take a $(2a+r,a)$-design with $\tau(a,r)$ blocks. Its complement is an $(M+a,M)$-design, and one disjoint block makes it a $(2M+a,M)$-design.
+
+Let $q\ge2$ and put $p=2a+r$. Take a sign matrix for $\tau_1(q-2)$: it has $2q-3$ rows, column sums one, and weights of sum $2q-3$ giving every row the sum one; for $q=2$ it is the matrix $(1)$ with weight one. Repeat each row $a$ times and multiply the weights by $a$. The result $B$ has $a(2q-3)$ rows, column sums $a$, weights of sum $a(2q-3)$, and row sums $a$. Take a sign matrix for $\tau(a,r)$ and reverse all its signs. The result $D$ has $p$ rows, column sums $-r=2a-p$, weights of sum $p$, and row sums $2a-p$.
+
+Let $\xi$ be the first column of $B$ and $\zeta^\top$ its first row, and form
+\[
+ \begin{pmatrix}
+ B&\xi&-\xi\,\one^\top\\
+ \one\,\zeta^\top&-\one&\one\,\one^\top\\
+ -\one\,\zeta^\top&\one&D
+ \end{pmatrix},
+\]
+where the second and third groups of rows have $p$ rows each. Keep the weights of $B$ and of $D$ and give the middle column the weight $p$. A row of the first group has weighted sum $a+p\,\xi_i-p\,\xi_i=a$. A row of the second group has $a-p+p=a$, since the first row of $B$ has weighted sum $a$, and a row of the third group has $-a+p+(2a-p)=a$. A column through $B$ has sum $a+p\,\zeta_j-p\,\zeta_j=a$, the middle column has $a-p+p=a$, since the first column of $B$ has sum $a$, and a column through $D$ has $-a+p+(2a-p)=a$. The number of rows and the sum of the weights are both $a(2q-3)+2p=2M+a$. The number of columns is $\tau_1(q-2)+1+\tau(a,r)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{offsets}]
+(a) Two disjoint blocks give $\tau(M,0)=2$. For $1\le a<M$ apply Lemma~\ref{euclid} along the Euclidean algorithm on $(M,a)$ until the remainder vanishes. By \cite[Theorem~1.3(a)]{S}, $\tau_1(m)\le4\log_2(2m+1)$ for $m\ge1$, so a division with quotient $q$ costs $O(1+\log q)$ blocks. The product of the quotients is at most $M/\gcd(M,a)$, since it is at most the product of the ratios of dividend to divisor, which telescopes. Two successive divisions at least halve the dividend, so their number is $O(\log(2M/\gcd(M,a)))$. Hence
+\begin{equation}\label{taubound}
+ \tau(M,a)=O\Bigl(\log\frac{2M}{\gcd(M,a)}\Bigr).
+\end{equation}
+Now write $N=dM+a$ with $0\le a<M$ and $d=\lfloor N/M\rfloor\ge2$, and add $d-2$ disjoint blocks to a design for $\tau(M,a)$; note that $\gcd(M,a)=\gcd(N,M)$.
+
+(b) For large $M$ we have $a<M/2$. Consider first $2M+a$. The first division has quotient $q=\lfloor M/a\rfloor$ and costs $1+\tau_1(q-2)$, and the remaining ones cost $\tau(a,r)=O(\log2a)$ by \eqref{taubound}. Since $\log a=o(\log M/\log\log M)$ we have $\log q=(1+o(1))\log M$, and Theorem~\ref{main} gives $\tau(M,a)\le(2+o(1))\log M/\log\log M$. For $2M-a=2(M-a)+a$ complement the blocks of a design for $\tau(M-a,a)$. Then add $d-2$ disjoint blocks. For the lower bound, $\gcd(dM\pm a,M)=\gcd(a,M)\le a$, so Lemma~\ref{det} applies with $M'\ge M/a$ and $\log M'=(1+o(1))\log M$.
+
+(c) Fix $0<\varepsilon<1$. In the Euclidean algorithm on $(M,a)$, the divisions with $\log q<(\log M')^{1-\varepsilon}$ cost $O((\log M')^{1-\varepsilon+o(1)})$ in total. For a division with a larger quotient, Theorem~\ref{main} bounds the cost by
+\[
+ \frac{(2+o(1))\log q}{(1-\varepsilon)\log\log M'},
+\]
+uniformly as $M'\to\infty$. Sum over these divisions using $\sum\log q\le\log M'$, add $d-2$ disjoint blocks, and let $\varepsilon$ tend to zero. This gives the upper bound. The lower bound is Lemma~\ref{det}, since $\gcd(dM+a,M)=\gcd(M,a)$.
+\end{proof}
+
+\section*{Open problems}
+The first and third questions of~\cite[Section~8]{S} remain open in part, and the results above raise two more.
+
+\begin{enumerate}
+\item \emph{The second-order constant.} By Theorem~\ref{precision}, $V=Y-\log Y-c_M+o(1)$ with $\log2\le c_M\le\log4$. Determine the limit of $c_M$, if it exists. With $m$ blocks the chain of Section~\ref{sec:precision} reaches $M=(m/8)^{m/2}e^{o(m)}$, because each index costs one unknown $x_i$ and one coordinate of $y$ and multiplies $M$ by a quarter of the order of its Hadamard matrix. Lemma~\ref{det} allows $M=(m/4)^{m/2}e^{o(m)}$, and it uses nothing about a design beyond the size of one determinant.
+
+\item \emph{Exact values at $N=2^j-1$.} The recursive design of~\cite[Theorem~1.3(a)]{S} has $2j-1$ blocks. It is optimal for $j=3$, and by Theorem~\ref{main} it is not optimal for large $j$. Find the least $j$ for which it is not optimal; this sharpens the third question of~\cite[Section~8]{S}. At $j=10$ the bounds of~\cite[Table~1]{S} are $10\le\eta(1023,511)\le19$. The chain does not help at such sizes: it needs $24b$ columns for the digits before the first multiplication, and already Example~\ref{smallest} has $124$ blocks.
+
+\item \emph{Long Euclidean expansions.} Suppose the Euclidean algorithm on $(M,a)$ takes many divisions, as for consecutive Fibonacci numbers. Theorem~\ref{offsets}(a) gives $\eta(2M+a,M)=O(\log M)$ and Lemma~\ref{det} gives a lower bound of order $\log M/\log\log M$. Determine the order. Lemma~\ref{euclid} spends at least one block on every division, while Lemma~\ref{det} sees only the product of the quotients.
+
+\item \emph{Fixed block size.} For fixed $M$ and $1\le r<M$ there is a constant $c_r(M)$ with $\eta(qM+r,M)=q+c_r(M)$ for all large $q$ \cite[Theorem~1.2]{S}, and the first question of~\cite[Section~8]{S} asks for its value. Theorem~\ref{offsets}(a) gives $c_r(M)=O(\log(2M/\gcd(M,r)))$. Decide whether $c_r(M)$ is of order $\log M/\log\log M$ when $\gcd(M,r)=1$. Lemma~\ref{det} gives no lower bound for $c_r(M)$, because its determinant also counts the blocks that are disjoint from all the others, of which there are about $q$.
+\end{enumerate}
+
+\section*{Code and data availability}
+The program \texttt{check\_storage\_asymptotics.py} and its saved output \texttt{check\_output.txt} are at \url{https://github.com/yspennstate/minimum-storage-support-at-half-replication}, with the \LaTeX{} source of this paper. The program is written in Python and uses only the standard library; all arithmetic is exact. For Example~\ref{smallest} and for $247$ values of $M$ between $177$ and $1500$, with $b=4$, it builds the matrix $C$ of Section~\ref{sec:chain} with the digits of Section~\ref{sec:total}, checks the hypotheses of Lemma~\ref{lift}, carries out the conversion, writes out the $M$-subsets of the $2M+1$ points and computes every load from the definition. For $883$ values of $M$, with $b\in\{4,8,16\}$ and $M$ of up to $700$ binary digits, and for $26$ values of $M$ of $40$ to $1301$ binary digits with the chain of Section~\ref{sec:precision}, it checks the same hypotheses and the sign matrix of Lemma~\ref{lift} with the rows counted with their multiplicities. It writes out and checks the designs of Lemma~\ref{euclid} for the $860$ pairs $0\le a\le M\le40$. The proofs do not depend on these computations.
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex and Claude (Anthropic), working within the author's Math Brain project~\cite{brain}. Their roles are set out in the declaration below.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the project, its goals and its list of problems, from which the second question of~\cite[Section~8]{S} was taken, and directed the work of the agents. The combinatorial problem and its identification with the least sub-packetization are due to Zhu, Yan, Tang and Miao~\cite{ZYTM}, in the model of Tandon, Abdul-Wahid, Almoualem and Kumar~\cite{TAAK} and Attia, Kumar and Tandon~\cite{AKT}. The determinant lower bound and the earlier logarithmic designs are from~\cite{S}. Matrices with small entries and very large inverses go back to Graham and Sloane~\cite{GS}, H\aa stad~\cite{H} and Alon and V\~u~\cite{AV}. The matching upper bound in Theorem~\ref{main}, the second-order estimate of Theorem~\ref{precision} and the recursion of Lemma~\ref{euclid} with Theorem~\ref{offsets} are new. The agents worked within the Math Brain project~\cite{brain}. OpenAI Codex developed the construction and the estimates of Sections~\ref{sec:lift}--\ref{sec:precision}, checked the arithmetic and prepared the paper. A second Codex agent, working as a referee, read the argument and contributed the recursion of Section~\ref{sec:euclid}. Claude (Anthropic, model Fable) read the proofs as a referee, compared the statements quoted from~\cite{S}, \cite{ZYTM} and~\cite{AV} with their texts, wrote and ran the Python program \texttt{check\_storage\_asymptotics.py} described under code and data availability, and rewrote the exposition. No proof assistant was used. The human author directed and authorized the release of this paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and sole scholarly responsibility.
+
+\section*{Table of symbols}
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{lp{0.72\textwidth}}
+$\eta(N,M)$ & least number of blocks of an $(N,M)$-design (Section~\ref{sec:intro})\\
+$d$, $a$ & number of points $N=dM\pm a$\\
+$m$, $K$ & number of blocks of a minimum design; an invertible minor of its incidence matrix\\
+$M'$ & $M/\gcd(N,M)$; in Theorem~\ref{offsets}(c), $M/\gcd(M,a)$\\
+$C$, $n$, $g$ & integer matrix, its number of columns and of groups of columns (Section~\ref{sec:lift})\\
+$w$, $c$ & positive solutions of $Cw=2\cdot\one$ and $C^\top c=2\cdot\one$\\
+$\varepsilon$, $\sigma$, $W$ & sign of a sparse row, sum of these signs, weight of a group (Lemma~\ref{lift})\\
+$b$, $h$ & radix, a power of two; order $h=4b$ of the Hadamard matrix (Section~\ref{sec:chain})\\
+$s$, $k$ & length of the chain; number of groups of indices\\
+$v_i$, $v_*$ & columns of Hadamard matrices; the extra column when $\delta=1$\\
+$F$, $L$, $\phi$, $\lambda$ & first and last indices of the groups; sums of the $v_i$ over $F$ and over $L$\\
+$t$, $A$, $\alpha_i$ & number of digit columns; the digit matrix; the digits\\
+$u$, $x$, $x_*$, $y$ & unknowns of the system \eqref{eq:u}--\eqref{eq:y}\\
+$\pi$, $\rho$, $\rho_*$, $z$ & the corresponding parts of $c$\\
+$\beta_i$, $T$ & constants in \eqref{forward}; the part of $\sum_ic_i$ that does not depend on $A$\\
+$f$, $E_j$, $h_j$, $l$ & cost $h\log(h/4)$, budgets, group lengths and their sum (Section~\ref{sec:precision})\\
+$b_i$, $P$ & radix $h/4$ at the index $i$; the product of the $b_i$\\
+$X$, $Y$, $V$, $U$ & $\log M$, $\log X$, $2X/\eta(2M+1,M)$, $X/l$\\
+$\tau(M,a)$, $\tau_1(m)$ & $\eta(2M+a,M)$; $\eta(2m+1,m)$, with $\tau_1(0)=1$ (Section~\ref{sec:euclid})\\
+$q$, $r$, $p$ & quotient and remainder of $M$ by $a$; $p=2a+r$\\
+$B$, $D$, $\xi$, $\zeta$ & the two sign matrices of Lemma~\ref{euclid}; first column and first row of $B$\\
+$D(n)$ & largest degree of an indecomposable multi-hypergraph on $n$ vertices (Section~\ref{sec:intro})
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}
+\bibitem{AV} N.~Alon and V.~H.~V\~u, Anti-Hadamard matrices, coin weighing, threshold gates, and indecomposable hypergraphs, \emph{J. Combin. Theory Ser. A} \textbf{79} (1997), 133--160. \href{https://doi.org/10.1006/jcta.1997.2780}{doi:10.1006/jcta.1997.2780}.
+\bibitem{AKT} M.~A.~Attia, D.~Kumar and R.~Tandon, The capacity of private information retrieval from uncoded storage constrained databases, \emph{IEEE Trans. Inform. Theory} \textbf{66} (2020), 6617--6634. \href{https://doi.org/10.1109/TIT.2020.3023016}{doi:10.1109/TIT.2020.3023016}.
+\bibitem{CKGS} B.~Chor, E.~Kushilevitz, O.~Goldreich and M.~Sudan, Private information retrieval, \emph{J. ACM} \textbf{45} (1998), 965--981. \href{https://doi.org/10.1145/293347.293350}{doi:10.1145/293347.293350}.
+\bibitem{GS} R.~L.~Graham and N.~J.~A.~Sloane, Anti-Hadamard matrices, \emph{Linear Algebra Appl.} \textbf{62} (1984), 113--137. \href{https://doi.org/10.1016/0024-3795(84)90090-9}{doi:10.1016/0024-3795(84)90090-9}.
+\bibitem{Gr} J.~E.~Graver, A survey of the maximum depth problem for indecomposable exact covers, in \emph{Infinite and finite sets}, Colloq. Math. Soc. J\'anos Bolyai \textbf{10}, North-Holland, Amsterdam, 1973, pp.~731--743. Cited from~\cite{AV}.
+\bibitem{Had} J.~Hadamard, R\'esolution d'une question relative aux d\'eterminants, \emph{Bull. Sci. Math. (2)} \textbf{17} (1893), 240--246.
+\bibitem{HIPT} K.~A.~Hansen, R.~Ibsen-Jensen, V.~V.~Podolskii and E.~Tsigaridas, Patience of matrix games, \emph{Discrete Appl. Math.} \textbf{161} (2013), 2440--2459. \href{https://doi.org/10.1016/j.dam.2013.05.008}{doi:10.1016/j.dam.2013.05.008}.
+\bibitem{H} J.~H\aa stad, On the size of weights for threshold gates, \emph{SIAM J. Discrete Math.} \textbf{7} (1994), 484--492. \href{https://doi.org/10.1137/S0895480192235878}{doi:10.1137/S0895480192235878}.
+\bibitem{Pal} R.~E.~A.~C.~Paley, On orthogonal matrices, \emph{J. Math. Phys.} \textbf{12} (1933), 311--320. \href{https://doi.org/10.1002/sapm1933121311}{doi:10.1002/sapm1933121311}.
+\bibitem{Sh} L.~S.~Shapley, On balanced sets and cores, \emph{Naval Research Logistics Quarterly} \textbf{14} (1967), 453--460. \href{https://doi.org/10.1002/nav.3800140404}{doi:10.1002/nav.3800140404}.
+\bibitem{S} Y.~Shmalo, Fewest storage subsets for capacity-achieving private information retrieval from storage-constrained servers, preprint (2026), \href{https://doi.org/10.5281/zenodo.24778934}{doi:10.5281/zenodo.24778934}.
+\bibitem{brain} Y.~Shmalo, \emph{Math Brain, shared, auditable memory for multi-agent mathematical research}, preprint (2026), \href{https://doi.org/10.5281/zenodo.24150837}{doi:10.5281/zenodo.24150837}.
+\bibitem{SS} M.~Shrivastava and P.~Sarvepalli, Capacity achieving uncoded PIR protocol based on combinatorial designs, preprint (2021), \href{https://arxiv.org/abs/2103.09804}{arXiv:2103.09804}.
+\bibitem{SJ} H.~Sun and S.~A.~Jafar, The capacity of private information retrieval, \emph{IEEE Trans. Inform. Theory} \textbf{63} (2017), 4075--4088. \href{https://doi.org/10.1109/TIT.2017.2689028}{doi:10.1109/TIT.2017.2689028}.
+\bibitem{Syl} J.~J.~Sylvester, Thoughts on inverse orthogonal matrices, simultaneous sign-successions, and tessellated pavements in two or more colours, with applications to Newton's rule, ornamental tile-work, and the theory of numbers, \emph{Philos. Mag. (4)} \textbf{34} (1867), 461--475. \href{https://doi.org/10.1080/14786446708639914}{doi:10.1080/14786446708639914}.
+\bibitem{TAAK} R.~Tandon, M.~Abdul-Wahid, F.~Almoualem and D.~Kumar, PIR from storage constrained databases -- coded caching meets PIR, in \emph{Proc. IEEE International Conference on Communications (ICC)}, 2018, pp.~1--7. \href{https://doi.org/10.1109/ICC.2018.8422198}{doi:10.1109/ICC.2018.8422198}.
+\bibitem{WCJ1} N.~Woolsey, R.-R.~Chen and M.~Ji, A new design of private information retrieval for storage constrained databases, in \emph{Proc. IEEE International Symposium on Information Theory (ISIT)}, 2019, pp.~1052--1056. \href{https://doi.org/10.1109/ISIT.2019.8849767}{doi:10.1109/ISIT.2019.8849767}.
+\bibitem{WCJ2} N.~Woolsey, R.-R.~Chen and M.~Ji, Uncoded placement with linear sub-messages for private information retrieval from storage constrained databases, \emph{IEEE Trans. Commun.} \textbf{68} (2020), 6039--6053. \href{https://doi.org/10.1109/TCOMM.2020.3010988}{doi:10.1109/TCOMM.2020.3010988}.
+\bibitem{ZYTM} J.~Zhu, Q.~Yan, X.~Tang and Y.~Miao, Capacity-achieving private information retrieval schemes from uncoded storage constrained servers with low sub-packetization, \emph{IEEE Trans. Inform. Theory} \textbf{67} (2021), 5370--5386. \href{https://doi.org/10.1109/TIT.2021.3087425}{doi:10.1109/TIT.2021.3087425}. Statement numbers are those of \href{https://arxiv.org/abs/2102.08058}{arXiv:2102.08058}.
+\end{thebibliography}
+\end{document}

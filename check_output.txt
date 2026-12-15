@@ -1,0 +1,35 @@
+Example 4.2: a (271,135)-design with 121 distinct blocks (bound 124)
+Sections 3-5, b = 4: 247 values of M from 177 to 1500, every subset written out and every load computed
+  b = 8, M of 200 bits: s = 66, 372 blocks
+  b = 8, M of 400 bits: s = 132, 510 blocks
+  b = 8, M of 700 bits: s = 232, 718 blocks
+Sections 3-5: 883 further values of M checked with row multiplicities
+  Section 6, M of 40 bits: groups [16], 154 blocks
+  Section 6, M of 40 bits: groups [16], 154 blocks
+  Section 6, M of 50 bits: groups [16], 154 blocks
+  Section 6, M of 50 bits: groups [16], 154 blocks
+  Section 6, M of 60 bits: groups [16], 154 blocks
+  Section 6, M of 60 bits: groups [16], 154 blocks
+  Section 6, M of 69 bits: groups [24], 170 blocks
+  Section 6, M of 69 bits: groups [24], 170 blocks
+  Section 6, M of 80 bits: groups [24], 170 blocks
+  Section 6, M of 80 bits: groups [24], 170 blocks
+  Section 6, M of 100 bits: groups [24, 16], 206 blocks
+  Section 6, M of 100 bits: groups [24, 16], 206 blocks
+  Section 6, M of 150 bits: groups [32, 16], 222 blocks
+  Section 6, M of 150 bits: groups [32, 16], 222 blocks
+  Section 6, M of 200 bits: groups [48], 218 blocks
+  Section 6, M of 200 bits: groups [48], 218 blocks
+  Section 6, M of 300 bits: groups [64, 16], 286 blocks
+  Section 6, M of 300 bits: groups [64, 16], 286 blocks
+  Section 6, M of 400 bits: groups [64, 32, 16], 354 blocks
+  Section 6, M of 400 bits: groups [64, 32, 16], 354 blocks
+  Section 6, M of 600 bits: groups [96, 32, 16], 418 blocks
+  Section 6, M of 600 bits: groups [96, 32, 16], 418 blocks
+  Section 6, M of 900 bits: groups [144, 32, 16], 514 blocks
+  Section 6, M of 900 bits: groups [144, 32, 16], 514 blocks
+  Section 6, M of 1301 bits: groups [192, 48, 16], 642 blocks
+  Section 6, M of 1301 bits: groups [192, 48, 16], 642 blocks
+Section 6: 26 values of M checked, 0 skipped because T > M
+Lemma 7.1: 860 pairs (M, a) with M <= 40 written out and checked
+all checks passed
