@@ -8,4 +8,4 @@ We determine, to leading order, the least number η(2M+1,M) of M-element subsets
 
 Paper: [minimum-storage-support-at-half-replication.pdf](minimum-storage-support-at-half-replication.pdf)
 
-DOI: [10.5281/zenodo.25253357](https://doi.org/10.5281/zenodo.25253357)
+DOI: [10.5281/zenodo.25261907](https://doi.org/10.5281/zenodo.25261907)

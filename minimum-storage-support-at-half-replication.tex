@@ -36,7 +36,7 @@ Zhu, Yan, Tang and Miao~\cite{ZYTM} reduced the question of the least $F$ to a c
 \end{equation}
 
 \subsection*{What was known}
-Zhu, Yan, Tang and Miao prove $\eta(N,M)\ge\max\{\lceil N/M\rceil,\lceil N/(N-M)\rceil\}$ \cite[Lemma~7]{ZYTM} and give a general construction with at most $N/\gcd(N,M)$ blocks \cite[Theorem~6 and Remark~2]{ZYTM}; the same number of blocks is used by the equal-weight scheme of Shrivastava and Sarvepalli~\cite{SS}. For $N=dM\pm1$ they give a design with about $d+M/2$ blocks \cite[Corollary~3]{ZYTM}. The paper~\cite{S} determines $\eta(N,M)$ whenever $\min\{M,N-M\}\le6$, shows that $N\mapsto\eta(N,M)$ grows by exactly one per $M$ added points once $N\ge2M^2$, and proves, for $d\ge2$ and $M\ge2$,
+Zhu, Yan, Tang and Miao prove $\eta(N,M)\ge\max\{\lceil N/M\rceil,\lceil N/(N-M)\rceil\}$ for $1\le M<N$ \cite[Lemma~7]{ZYTM} and give a general construction with at most $N/\gcd(N,M)$ blocks \cite[Theorem~6 and Remark~2]{ZYTM}; the same number of blocks is used by the equal-weight scheme of Shrivastava and Sarvepalli~\cite{SS}. For $N=dM\pm1$ they give a design with about $d+M/2$ blocks \cite[Corollary~3]{ZYTM}. The paper~\cite{S} determines $\eta(N,M)$ whenever $\min\{M,N-M\}\le6$, shows that $N\mapsto\eta(N,M)$ grows by exactly one per $M$ added points once $N\ge2M^2$, and proves, for $d\ge2$ and $M\ge2$,
 \[
  \eta(dM\pm1,M)\le d-2+4\log_2(2M+1)
 \]
@@ -312,7 +312,7 @@ Call an integer $h\ge16$ \emph{available} if $h=2^\mu12^\nu$ with integers $\mu,
 \begin{proof}
 If $\nu=0$ then $\mu\ge4$, if $\nu=1$ then $\mu\ge1$, and $12^\nu$ is divisible by $16$ for $\nu\ge2$; so $8$ divides $h$. Tensor products of Hadamard matrices are Hadamard matrices, so it is enough to have orders two and twelve. For twelve we use Paley's matrix~\cite{Pal}. Let $Q_{ij}=\chi(i-j)$ for $i,j$ in the field with eleven elements, where $\chi$ is the quadratic character and $\chi(0)=0$. Since $-1$ is not a square modulo $11$, $Q^\top=-Q$. Also $Q\one=0$, and $QQ^\top=11I-J$ with $J$ the all-ones matrix: for $i\ne j$ the map $k\mapsto(i-k)/(j-k)$ is a bijection from the field without $j$ to the field without $1$, so $\sum_k\chi(i-k)\chi(j-k)=-\chi(1)=-1$. Hence $(Q-I)(Q-I)^\top=12I-J$, and $Q-I$ bordered by a first row and a first column of ones is a Hadamard matrix.
 
-For the last statement, $\theta=\log_212$ is irrational. Given $\varepsilon>0$, two of the fractional parts of $\nu\theta$, $0\le\nu\le\lceil1/\varepsilon\rceil$, differ by less than $\varepsilon$, and the multiples of the difference of their indices have fractional parts that meet every interval of length $\varepsilon$ on the circle. So there is $\nu_0$ such that the fractional parts of $\nu\theta$, $\nu\le\nu_0$, meet every such interval. For a real number $\tau\ge\nu_0\theta+1$ choose $\nu\le\nu_0$ with $\tau-\nu\theta$ within $\varepsilon$ above an integer $\mu$, which is then nonnegative: $\mu+\nu\theta$ lies in $[\tau-\varepsilon,\tau]$. Thus every interval $[2^{-\varepsilon}H,H]$ with $H$ large contains an available number.
+For the last statement, $\theta=\log_212$ is irrational. Given $0<\varepsilon<1$, two of the fractional parts of $\nu\theta$, $0\le\nu\le\lceil1/\varepsilon\rceil$, differ by less than $\varepsilon$, and the multiples of the difference of their indices have fractional parts that meet every interval of length $\varepsilon$ on the circle. So there is $\nu_0$ such that the fractional parts of $\nu\theta$, $\nu\le\nu_0$, meet every such interval. For a real number $\tau\ge\max(\nu_0\theta+1,\,4+\varepsilon)$ choose $\nu\le\nu_0$ with $\tau-\nu\theta$ within $\varepsilon$ above an integer $\mu$, which is then nonnegative: $\mu+\nu\theta$ lies in $[\tau-\varepsilon,\tau]$. Thus every interval $[2^{-\varepsilon}H,H]$ with $H$ large contains an available number.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{precision}]
@@ -377,7 +377,7 @@ Finally $V=Y-\log Y+O(1)$ gives
 \end{proof}
 
 \section{Other offsets}\label{sec:euclid}
-For $0\le a\le M$ write $\tau(M,a)=\eta(2M+a,M)$, and put $\tau_1(m)=\eta(2m+1,m)$ for $m\ge1$ and $\tau_1(0)=1$. By Lemma~\ref{signs}, a design counted by $\tau(M,a)$ is a sign matrix with $2M+a$ rows, all column sums $a$, and positive column weights of sum $2M+a$ giving every row the weighted sum $a$. We also use two facts from \cite[Lemma~2.4]{S}: complementing the blocks gives $\eta(N,M)=\eta(N,N-M)$, and adding a disjoint block gives $\eta(N+M,M)\le\eta(N,M)+1$.
+For $M\ge1$ and $0\le a\le M$ write $\tau(M,a)=\eta(2M+a,M)$, and put $\tau_1(m)=\eta(2m+1,m)$ for $m\ge1$ and $\tau_1(0)=1$. By Lemma~\ref{signs}, a design counted by $\tau(M,a)$ is a sign matrix with $2M+a$ rows, all column sums $a$, and positive column weights of sum $2M+a$ giving every row the weighted sum $a$. We also use two facts from \cite[Lemma~2.4]{S}: complementing the blocks gives $\eta(N,M)=\eta(N,N-M)$, and adding a disjoint block gives $\eta(N+M,M)\le\eta(N,M)+1$.
 
 \begin{lemma}\label{euclid}
 If $M=qa+r$ with integers $q\ge1$ and $0\le r<a$, then
@@ -403,7 +403,7 @@ where the second and third groups of rows have $p$ rows each. Keep the weights o
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{offsets}]
-(a) Two disjoint blocks give $\tau(M,0)=2$. For $1\le a<M$ apply Lemma~\ref{euclid} along the Euclidean algorithm on $(M,a)$ until the remainder vanishes. By \cite[Theorem~1.3(a)]{S}, $\tau_1(m)\le4\log_2(2m+1)$ for $m\ge1$, so a division with quotient $q$ costs $O(1+\log q)$ blocks. The product of the quotients is at most $M/\gcd(M,a)$, since it is at most the product of the ratios of dividend to divisor, which telescopes. Two successive divisions at least halve the dividend, so their number is $O(\log(2M/\gcd(M,a)))$. Hence
+(a) Two disjoint blocks give $\tau(M,0)=2$. For $1\le a<M$ apply Lemma~\ref{euclid} along the Euclidean algorithm on $(M,a)$ until the remainder vanishes. By \cite[Theorem~1.3(a)]{S}, $\tau_1(m)\le4\log_2(2m+1)$ for $m\ge2$, and the same holds for $m=1$ since $\tau_1(1)=\eta(3,1)=3$; so a division with quotient $q$ costs $O(1+\log q)$ blocks. The product of the quotients is at most $M/\gcd(M,a)$, since it is at most the product of the ratios of dividend to divisor, which telescopes. Two successive divisions at least halve the dividend, so their number is $O(\log(2M/\gcd(M,a)))$. Hence
 \begin{equation}\label{taubound}
  \tau(M,a)=O\Bigl(\log\frac{2M}{\gcd(M,a)}\Bigr).
 \end{equation}
@@ -432,7 +432,7 @@ The first and third questions of~\cite[Section~8]{S} remain open in part, and th
 \end{enumerate}
 
 \section*{Code and data availability}
-The program \texttt{check\_storage\_asymptotics.py} and its saved output \texttt{check\_output.txt} are at \url{https://github.com/yspennstate/minimum-storage-support-at-half-replication}, with the \LaTeX{} source of this paper. The program is written in Python and uses only the standard library; all arithmetic is exact. For Example~\ref{smallest} and for $247$ values of $M$ between $177$ and $1500$, with $b=4$, it builds the matrix $C$ of Section~\ref{sec:chain} with the digits of Section~\ref{sec:total}, checks the hypotheses of Lemma~\ref{lift}, carries out the conversion, writes out the $M$-subsets of the $2M+1$ points and computes every load from the definition. For $883$ values of $M$, with $b\in\{4,8,16\}$ and $M$ of up to $700$ binary digits, and for $26$ values of $M$ of $40$ to $1301$ binary digits with the chain of Section~\ref{sec:precision}, it checks the same hypotheses and the sign matrix of Lemma~\ref{lift} with the rows counted with their multiplicities. It writes out and checks the designs of Lemma~\ref{euclid} for the $860$ pairs $0\le a\le M\le40$. The proofs do not depend on these computations.
+The program \texttt{check\_storage\_asymptotics.py} and its saved output \texttt{check\_output.txt} are at \url{https://github.com/yspennstate/minimum-storage-support-at-half-replication}, with the \LaTeX{} source of this paper. The program is written in Python and uses only the standard library; all arithmetic is exact. For Example~\ref{smallest} and for $247$ values of $M$ between $177$ and $1500$, with $b=4$, it builds the matrix $C$ of Section~\ref{sec:chain} with the digits of Section~\ref{sec:total}, checks the hypotheses of Lemma~\ref{lift}, carries out the conversion, writes out the $M$-subsets of the $2M+1$ points and computes every load from the definition. For $883$ values of $M$, with $b\in\{4,8,16\}$ and $M$ of up to $700$ binary digits, and for $26$ values of $M$ of $40$ to $1301$ binary digits with the chain of Section~\ref{sec:precision}, it checks the same hypotheses and the sign matrix of Lemma~\ref{lift} with the rows counted with their multiplicities. It writes out and checks the designs of Lemma~\ref{euclid} for the $860$ pairs with $0\le a\le M\le40$ and $M\ge1$. The proofs do not depend on these computations.
 
 \section*{Acknowledgments}
 This work was done with AI agents, OpenAI Codex and Claude (Anthropic), working within the author's Math Brain project~\cite{brain}. Their roles are set out in the declaration below.
@@ -452,7 +452,7 @@ This paper is part of a research project on AI systems working on open problems 
 \begin{tabular}{lp{0.72\textwidth}}
 $\eta(N,M)$ & least number of blocks of an $(N,M)$-design (Section~\ref{sec:intro})\\
 $d$, $a$ & number of points $N=dM\pm a$\\
-$m$, $K$ & number of blocks of a minimum design; an invertible minor of its incidence matrix\\
+$m$, $K$ & number of blocks of a minimum design; an invertible square submatrix of its incidence matrix\\
 $M'$ & $M/\gcd(N,M)$; in Theorem~\ref{offsets}(c), $M/\gcd(M,a)$\\
 $C$, $n$, $g$ & integer matrix, its number of columns and of groups of columns (Section~\ref{sec:lift})\\
 $w$, $c$ & positive solutions of $Cw=2\cdot\one$ and $C^\top c=2\cdot\one$\\
@@ -470,7 +470,7 @@ $b_i$, $P$ & radix $h/4$ at the index $i$; the product of the $b_i$\\
 $X$, $Y$, $V$, $U$ & $\log M$, $\log X$, $2X/\eta(2M+1,M)$, $X/l$\\
 $\tau(M,a)$, $\tau_1(m)$ & $\eta(2M+a,M)$; $\eta(2m+1,m)$, with $\tau_1(0)=1$ (Section~\ref{sec:euclid})\\
 $q$, $r$, $p$ & quotient and remainder of $M$ by $a$; $p=2a+r$\\
-$B$, $D$, $\xi$, $\zeta$ & the two sign matrices of Lemma~\ref{euclid}; first column and first row of $B$\\
+$B$, $D$, $\xi$, $\zeta$ & the two sign matrices of Lemma~\ref{euclid}; first column of $B$, and $\zeta^\top$ is its first row\\
 $D(n)$ & largest degree of an indecomposable multi-hypergraph on $n$ vertices (Section~\ref{sec:intro})
 \end{tabular}
 \end{center}
